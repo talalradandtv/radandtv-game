@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رادن تي في قيم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101625;color:#fff;font:18px/1.7 system-ui}
+main{max-width:520px;margin:6vh auto;padding:24px}small{color:#8de5cd}
+h1{line-height:1.3}textarea,button{width:100%;border:0;border-radius:12px;padding:14px;font:inherit}
+textarea{min-height:160px}button{margin:6px 0;background:#8de5cd;color:#10251f;font-weight:bold;cursor:pointer}
+p{white-space:pre-line}
+</style>
+<main><small>رادن تي في قيم · لعبة المعلومات</small>
+<h1 id="title"></h1><p id="bodyText"></p><section id="actions"></section></main>
+<script>
+const el=id=>document.getElementById(id);
+const cards=[
+ ["مجموع الأعداد من ١ إلى ١٠٠ هو ٥٠٥٠.","مجموع الأعداد الفردية من ١ إلى ١٩ هو ٩٩.","مجموعها ١٠٠."],
+ ["المكعب له ١٢ حرفًا.","حجر النرد العادي فيه ٢٠ نقطة بالمجموع.","مجموع النقاط من ١ إلى ٦ هو ٢١."],
+ ["لو صافح كل شخص من ستة أشخاص الآخرين مرة، تصير ١٥ مصافحة.","لو لعب كل فريق من خمسة فرق ضد كل فريق آخر مرة، تصير ١٢ مباراة.","عدد المباريات ١٠."]
+];
+let names=[],order=[],roles=[],votes=[],voters=[],i=0,round=0,deck=[];
+function mix(arr){arr=[...arr];for(let j=arr.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[arr[j],arr[k]]=[arr[k],arr[j]]}return arr}
+function page(t,b=""){el("title").textContent=t;el("bodyText").textContent=b;el("actions").replaceChildren();window.scrollTo(0,0)}
+function btn(label,fn){let b=document.createElement("button");b.textContent=label;b.onclick=fn;el("actions").append(b)}
+function start(){
+ page("مين صاحب المعلومة الصحيحة؟","اكتبوا أسماء ٥ إلى ١٠ لاعبين، كل اسم في سطر.");
+ let box=document.createElement("textarea");box.placeholder="طلال\nسعود\n…";el("actions").append(box);
+ btn("نبدأ",()=>{names=box.value.split("\n").map(x=>x.trim()).filter(Boolean);
+ if(names.length<5||names.length>10||new Set(names).size!==names.length){
+ el("bodyText").textContent="نحتاج ٥ إلى ١٠ أسماء مختلفة، كل اسم في سطر.";return}
+ round=0;deck=mix(cards);deal()})
+}
+function deal(){
+ order=mix(names.map((_,k)=>k));roles=names.map(()=>"جمهور");
+ roles[order[0]]="صاحب المعلومة الصحيحة";roles[order[1]]="صاحب المعلومة الخاطئة";
+ roles[order[2]]="معزّز";if(names.length>=8)roles[order[3]]="معزّز";
+ voters=mix(order.filter(k=>roles[k]==="جمهور"));votes=[0,0];i=0;pass()
+}
+function pass(){
+ page("مرّر الجوال إلى "+names[i],"الجولة "+(round+1)+" من ٣ · خلّ دورك سر.");
+ btn("أنا "+names[i]+"، اكشف دوري",()=>{
+ let role=roles[i],msg=role==="جمهور"?"اسمع المعلومتين، وبعد النقاش صوّت للشخص اللي تصدّقه.":
+ role==="معزّز"?"دورك تعزّز لكلام "+names[order[1]]+" وتحاول تقنع الجمهور، بدون ما تكشف دورك.":
+ "معلومتك للجولة:\n"+deck[round][role===roles[order[0]]?0:1];
+ page(role,msg);btn("إخفاء دوري",()=>{i++;if(i<names.length)pass();else discuss()})
+ })
+}
+function discuss(){
+ let pair=mix(order.slice(0,2));page("وقت النقاش","يبدأ "+names[pair[0]]+" ويقول معلومته، وبعده "+names[pair[1]]+". افتحوا النقاش، ثم مرّروا الجوال للجمهور.");
+ btn("بدء التصويت",()=>{i=0;votePass()})
+}
+function votePass(){
+ const k=voters[i];page("مرّر الجوال إلى "+names[k],"تصويتك سرّي.");
+ btn("أنا "+names[k]+"، جاهز أصوّت",()=>{
+ page("مين صاحب المعلومة الصحيحة؟","اختَر شخص واحد.");
+ mix([0,1]).forEach(n=>btn(names[order[n]],()=>{votes[n]++;i++;if(i<voters.length)votePass();else result()}))
+ })
+}
+function result(){
+ page("كشف النتيجة","✅ "+names[order[0]]+" قال المعلومة الصحيحة:\n"+deck[round][0]+
+ "\n\n❌ "+names[order[1]]+" قال المعلومة الخاطئة. التصحيح: "+deck[round][2]+
+ "\n\nعدد اللي عرفوا صاحب المعلومة الصحيحة: "+votes[0]+" من "+voters.length+".");
+ if(round+1<deck.length)btn("الجولة التالية",()=>{round++;deal()});
+ else btn("لعبة جديدة",start)
+}
+start();
+</script>
+</html>
