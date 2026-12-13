@@ -1,69 +1,970 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رادن تي في قيم</title>
+<title>مين الصادق؟</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101625;color:#fff;font:18px/1.7 system-ui}
-main{max-width:520px;margin:6vh auto;padding:24px}small{color:#8de5cd}
-h1{line-height:1.3}textarea,button{width:100%;border:0;border-radius:12px;padding:14px;font:inherit}
-textarea{min-height:160px}button{margin:6px 0;background:#8de5cd;color:#10251f;font-weight:bold;cursor:pointer}
-p{white-space:pre-line}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #201837;
+    color: #fff9ed;
+    font: 17px/1.7 Tahoma, Arial, sans-serif;
+}
+
+main {
+    width: min(100%, 520px);
+    margin: auto;
+    padding: 22px 18px 45px;
+}
+
+header, .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+header {
+    margin-bottom: 24px;
+    font-weight: bold;
+}
+
+h1, h2, p {
+    margin: 0 0 15px;
+}
+
+h1 {
+    font-size: clamp(34px, 10vw, 50px);
+    line-height: 1.3;
+}
+
+small, summary {
+    color: #d2c7ef;
+}
+
+summary {
+    cursor: pointer;
+}
+
+button, input {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    border-radius: 15px;
+    padding: 11px 15px;
+    width: 100%;
+    min-height: 49px;
+}
+
+button {
+    cursor: pointer;
+    background: #d4fa68;
+    color: #201837;
+    font-weight: bold;
+    margin-top: 12px;
+    box-shadow: 0 4px #97b542;
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+button.alt, .mini {
+    background: #453960;
+    color: white;
+    box-shadow: none;
+}
+
+.mini {
+    width: auto;
+    font-size: 14px;
+    margin: 0;
+    min-height: 36px;
+    padding: 6px 12px;
+}
+
+input {
+    background: #372c51;
+    border: 1px solid #62537e;
+    margin: 4px 0;
+}
+
+input:focus, button:focus-visible {
+    outline: 3px solid #ffb56e;
+}
+
+article {
+    border-radius: 26px;
+    background: #fff8e9;
+    color: #261d3b;
+    margin: 22px 0;
+    padding: 25px 20px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 6px #b9a7df;
+}
+
+article p {
+    font-size: 20px;
+}
+
+article small, article a {
+    color: #564182;
+}
+
+strong, header span {
+    color: #d4fa68;
+}
+
+details {
+    margin-top: 24px;
+}
+
+.bad {
+    color: #aa3547;
+}
+
+.good {
+    color: #126747;
+}
+
+.row {
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.art {
+    display: flex;
+    justify-content: center;
+    padding: 21px 0 29px;
+    direction: ltr;
+}
+
+.art b {
+    display: grid;
+    place-items: center;
+    width: 89px;
+    height: 110px;
+    border: 4px solid #201837;
+    border-radius: 18px;
+    background: #b69aff;
+    color: #211737;
+    font: bold 69px Arial;
+    transform: rotate(-14deg);
+    box-shadow: 0 4px #100921;
+}
+
+.art b + b {
+    background: #ff996b;
+    transform: rotate(13deg);
+    margin-left: -17px;
+}
+
+.art b i {
+    display: block;
+    width: 53px;
+    height: 29px;
+    background: white;
+    border-radius: 100%;
+    position: relative;
+}
+
+.art i:after {
+    content: '';
+    position: absolute;
+    left: 13px;
+    top: 2px;
+    width: 25px;
+    height: 25px;
+    background: #201837;
+    border-radius: 50%;
+}
+
+.center {
+    text-align: center;
+}
 </style>
-<main><small>رادن تي في قيم · لعبة المعلومات</small>
-<h1 id="title"></h1><p id="bodyText"></p><section id="actions"></section></main>
+</head>
+
+<body>
+
+<main>
+
+    <header>
+        <span>مين الصادق؟</span>
+        <button class="mini" id="reset" hidden>
+            إنهاء اللعب
+        </button>
+    </header>
+
+    <div id="screen" aria-live="polite"></div>
+
+</main>
+
 <script>
-const el=id=>document.getElementById(id);
-const cards=[
- ["مجموع الأعداد من ١ إلى ١٠٠ هو ٥٠٥٠.","مجموع الأعداد الفردية من ١ إلى ١٩ هو ٩٩.","مجموعها ١٠٠."],
- ["المكعب له ١٢ حرفًا.","حجر النرد العادي فيه ٢٠ نقطة بالمجموع.","مجموع النقاط من ١ إلى ٦ هو ٢١."],
- ["لو صافح كل شخص من ستة أشخاص الآخرين مرة، تصير ١٥ مصافحة.","لو لعب كل فريق من خمسة فرق ضد كل فريق آخر مرة، تصير ١٢ مباراة.","عدد المباريات ١٠."]
+
+// ========================================
+// بنك المعلومات والجولات الخمس المعتمدة
+// ========================================
+
+const rounds = [
+
+    // الجولة الأولى
+    [
+        'عام ١٩١٣، عائلة أمريكية أرسلت طفلها الرضيع لبيت جدته عن طريق البريد، ووصّله ساعي البريد بنفسه!',
+
+        'أول كاميرا ويب في التاريخ اخترعها طلاب جامعة كامبريدج عشان يعرفون إذا الدكتور موجود في مكتبه قبل يروحون له.',
+
+        'باحثون في كامبريدج وجّهوا الكاميرا لإبريق القهوة عشان يعرفون إذا باقي فيه قهوة قبل ما يروحون له.',
+
+        'https://news.usps.com/2016/06/22/tots-in-transit/',
+
+        'https://www.guinnessworldrecords.com/world-records/114885-first-webcam'
+    ],
+
+    // الجولة الثانية
+    [
+        'اختُرع بلاستيك الفقاعات اللي نستخدمه لتغليف الشحنات بالأساس عشان يكون ورق جدران.',
+
+        'أول منتج في العالم تم مسح الباركود الخاص فيه عند الكاشير كان علبة كوكاكولا.',
+
+        'أول منتج كان علبة علك ريجلي عام ١٩٧٤ في سوبرماركت بأوهايو.',
+
+        'https://blog.library.si.edu/blog/2010/01/25/bubble-wrap-appreciation-day/',
+
+        'https://support.gs1.org/support/solutions/articles/43000734073-gs1-historical-timeline'
+    ],
+
+    // الجولة الثالثة
+    [
+        'اسم تقنية البلوتوث مأخوذ من لقب ملك إسكندنافي عاش قبل أكثر من ألف سنة.',
+
+        'مؤسس شركة ليغو اختار اسم شركته من اللغة اللاتينية لأن معناه «أنا أُجمّع».',
+
+        'الاسم مأخوذ من كلمتين دنماركيتين تعنيان «العب جيدًا»، واكتشفوا المعنى اللاتيني لاحقًا بالصدفة.',
+
+        'https://www.bluetooth.com/about-us/bluetooth-origin/',
+
+        'https://www.lego.com/es-ar/history/articles/a-new-reality'
+    ],
+
+    // الجولة الرابعة
+    [
+        'في أول حفل أوسكار بالتاريخ، أعلنوا أسماء الفائزين قبل إقامة الحفل بثلاثة أشهر.',
+
+        'السبب في تغيير لون كرات التنس من الأبيض إلى الأصفر هو أن اللاعبين كانوا يواجهون صعوبة في تمييز الكرة عن ملابس خصومهم البيضاء.',
+
+        'الأصفر كان أوضح للمشاهدين على التلفزيون، وهذا سبب اعتماده.',
+
+        'https://www.oscars.org/sites/oscars/files/94aa_presentation_history.pdf',
+
+        'https://www.itftennis.com/media/2280/balls-history-of-tennis-balls.pdf'
+    ],
+
+    // الجولة الخامسة
+    [
+        'أحد أسباب وصول مسافة الماراثون إلى ٤٢ كيلومترًا و١٩٥ مترًا هو رغبة المنظمين في تمكين أطفال العائلة الملكية البريطانية من مشاهدة انطلاقة السباق من القصر.',
+
+        'أول إشارة مرور ثلاثية الألوان بأربعة اتجاهات في العالم اخترعها مهندس بريطاني بعد ما تعرض لحادث سير في أحد تقاطعات لندن.',
+
+        'صمّمها شرطي المرور الأمريكي ويليام بوتس في ديترويت عام ١٩٢٠.',
+
+        'https://worldathletics.org/disciplines/relays/marathon',
+
+        'https://www.thehenryford.org/collections/explore/artifact/227457'
+    ]
+
 ];
-let names=[],order=[],roles=[],votes=[],voters=[],i=0,round=0,deck=[];
-function mix(arr){arr=[...arr];for(let j=arr.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[arr[j],arr[k]]=[arr[k],arr[j]]}return arr}
-function page(t,b=""){el("title").textContent=t;el("bodyText").textContent=b;el("actions").replaceChildren();window.scrollTo(0,0)}
-function btn(label,fn){let b=document.createElement("button");b.textContent=label;b.onclick=fn;el("actions").append(b)}
-function start(){
- page("مين صاحب المعلومة الصحيحة؟","اكتبوا أسماء ٥ إلى ١٠ لاعبين، كل اسم في سطر.");
- let box=document.createElement("textarea");box.placeholder="طلال\nسعود\n…";el("actions").append(box);
- btn("نبدأ",()=>{names=box.value.split("\n").map(x=>x.trim()).filter(Boolean);
- if(names.length<5||names.length>10||new Set(names).size!==names.length){
- el("bodyText").textContent="نحتاج ٥ إلى ١٠ أسماء مختلفة، كل اسم في سطر.";return}
- round=0;deck=mix(cards);deal()})
+
+// ========================================
+// متغيرات اللعبة
+// ========================================
+
+const panel = document.querySelector('#screen');
+const reset = document.querySelector('#reset');
+
+let names = [];
+let round = 0;
+let order = [];
+let speakers = [];
+let helpers = [];
+let turn = 0;
+let votes = [];
+let correct = [];
+
+// ========================================
+// عرض الشاشات والأزرار
+// ========================================
+
+function show(html) {
+    panel.innerHTML = html;
+    window.scrollTo(0, 0);
 }
-function deal(){
- order=mix(names.map((_,k)=>k));roles=names.map(()=>"جمهور");
- roles[order[0]]="صاحب المعلومة الصحيحة";roles[order[1]]="صاحب المعلومة الخاطئة";
- roles[order[2]]="معزّز";if(names.length>=8)roles[order[3]]="معزّز";
- voters=mix(order.filter(k=>roles[k]==="جمهور"));votes=[0,0];i=0;pass()
+
+function button(label, action, style = '') {
+    const element = document.createElement('button');
+
+    element.textContent = label;
+    element.className = style;
+    element.onclick = action;
+
+    panel.append(element);
 }
-function pass(){
- page("مرّر الجوال إلى "+names[i],"الجولة "+(round+1)+" من ٣ · خلّ دورك سر.");
- btn("أنا "+names[i]+"، اكشف دوري",()=>{
- let role=roles[i],msg=role==="جمهور"?"اسمع المعلومتين، وبعد النقاش صوّت للشخص اللي تصدّقه.":
- role==="معزّز"?"دورك تعزّز لكلام "+names[order[1]]+" وتحاول تقنع الجمهور، بدون ما تكشف دورك.":
- "معلومتك للجولة:\n"+deck[round][role===roles[order[0]]?0:1];
- page(role,msg);btn("إخفاء دوري",()=>{i++;if(i<names.length)pass();else discuss()})
- })
+
+// ========================================
+// الصفحة الرئيسية وإدخال اللاعبين
+// ========================================
+
+function setup() {
+
+    reset.hidden = true;
+
+    show(`
+        <div class="center">
+
+            <div class="art">
+                <b>?</b>
+                <b><i></i></b>
+            </div>
+
+            <h1>مين الصادق؟</h1>
+
+            <p>معلومتين، وحدة صح. مين تقدر تقنع؟</p>
+
+        </div>
+
+        <div class="row">
+            <b>أسماء اللاعبين</b>
+            <small>٥ إلى ١٠ لاعبين · ٥ جولات</small>
+        </div>
+
+        <form>
+
+            <div id="fields"></div>
+
+            <div class="row">
+
+                <button type="button" class="mini" id="add">
+                    + لاعب
+                </button>
+
+                <button type="button" class="mini" id="remove">
+                    حذف الأخير
+                </button>
+
+            </div>
+
+            <div role="alert" id="error"></div>
+
+            <button>ابدأ اللعب</button>
+
+        </form>
+
+        <details>
+
+            <summary>كيف نلعب؟</summary>
+
+            <p>
+                مرّروا الجوال عشان كل شخص يشوف دوره بالسر.
+            </p>
+
+            <p>
+                صاحب المعلومة الصح وصاحب المعلومة الغلط
+                يحاولون يقنعون الجمهور.
+            </p>
+
+            <p>
+                المعزّز يساعد صاحب المعلومة الغلط
+                بدون ما يكشف دوره.
+            </p>
+
+            <p>
+                من ٨ لاعبين يصير عندكم معزّزين.
+            </p>
+
+            <p>
+                كل واحد من الجمهور يصوّت لشخص واحد،
+                ونحسب كم واحد عرف الصادق بكل جولة.
+            </p>
+
+            <p>التعادل يبقى تعادل.</p>
+
+        </details>
+    `);
+
+    const fields = panel.querySelector('#fields');
+
+    function update() {
+
+        panel.querySelector('#add').disabled =
+            fields.children.length === 10;
+
+        panel.querySelector('#remove').disabled =
+            fields.children.length === 5;
+
+    }
+
+    function add(value = '') {
+
+        const input = document.createElement('input');
+
+        input.placeholder =
+            'اللاعب ' + (fields.children.length + 1);
+
+        input.setAttribute('aria-label', input.placeholder);
+
+        input.maxLength = 22;
+        input.value = value;
+
+        fields.append(input);
+
+        update();
+    }
+
+    for (let i = 0; i < Math.max(5, names.length); i++) {
+        add(names[i]);
+    }
+
+    panel.querySelector('#add').onclick = () => {
+        add();
+        fields.lastChild.focus();
+    };
+
+    panel.querySelector('#remove').onclick = () => {
+        fields.lastChild.remove();
+        update();
+    };
+
+    panel.querySelector('form').onsubmit = event => {
+
+        event.preventDefault();
+
+        const entries = Array.from(
+            fields.children,
+            input => input.value.trim().replace(/\s+/g, ' ')
+        );
+
+        if (
+            entries.includes('') ||
+            new Set(
+                entries.map(name => name.toLowerCase())
+            ).size !== entries.length
+        ) {
+
+            panel.querySelector('#error').textContent =
+                'اكتب لكل لاعب اسم مختلف وعبّ كل الخانات.';
+
+            return;
+        }
+
+        names = entries.map(name =>
+            name.replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+        );
+
+        round = 0;
+        correct = [];
+
+        reset.hidden = false;
+
+        startRound();
+    };
 }
-function discuss(){
- let pair=mix(order.slice(0,2));page("وقت النقاش","يبدأ "+names[pair[0]]+" ويقول معلومته، وبعده "+names[pair[1]]+". افتحوا النقاش، ثم مرّروا الجوال للجمهور.");
- btn("بدء التصويت",()=>{i=0;votePass()})
+
+// ========================================
+// العودة إلى قائمة اللاعبين
+// ========================================
+
+function editPlayers() {
+
+    names = names.map(name =>
+        name.replaceAll('&lt;', '<')
+            .replaceAll('&gt;', '>')
+            .replaceAll('&amp;', '&')
+    );
+
+    setup();
 }
-function votePass(){
- const k=voters[i];page("مرّر الجوال إلى "+names[k],"تصويتك سرّي.");
- btn("أنا "+names[k]+"، جاهز أصوّت",()=>{
- page("مين صاحب المعلومة الصحيحة؟","اختَر شخص واحد.");
- mix([0,1]).forEach(n=>btn(names[order[n]],()=>{votes[n]++;i++;if(i<voters.length)votePass();else result()}))
- })
+
+reset.onclick = () => {
+
+    if (confirm('تنهي اللعب وترجع للأسماء؟')) {
+        editPlayers();
+    }
+
+};
+
+// ========================================
+// التوزيع العشوائي للأدوار
+// ========================================
+
+function startRound() {
+
+    order = names.map((_, i) => i);
+
+    for (let i = order.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [order[i], order[j]] = [order[j], order[i]];
+    }
+
+    // اختيار المتحدث الأول بشكل عشوائي
+
+    speakers = Math.random() < 0.5
+        ? order.slice(0, 2)
+        : [order[1], order[0]];
+
+    // معزز واحد أو معززان حسب عدد اللاعبين
+
+    helpers = order.slice(
+        2,
+        names.length >= 8 ? 4 : 3
+    );
+
+    votes = [0, 0];
+    turn = 0;
+
+    pass(false);
 }
-function result(){
- page("كشف النتيجة","✅ "+names[order[0]]+" قال المعلومة الصحيحة:\n"+deck[round][0]+
- "\n\n❌ "+names[order[1]]+" قال المعلومة الخاطئة. التصحيح: "+deck[round][2]+
- "\n\nعدد اللي عرفوا صاحب المعلومة الصحيحة: "+votes[0]+" من "+voters.length+".");
- if(round+1<deck.length)btn("الجولة التالية",()=>{round++;deal()});
- else btn("لعبة جديدة",start)
+
+// ========================================
+// عنوان الجولة
+// ========================================
+
+function heading(title) {
+
+    return `
+        <div class="row">
+            <strong>
+                الجولة ${round + 1} من ${rounds.length}
+            </strong>
+
+            <small>${title}</small>
+        </div>
+    `;
 }
-start();
+
+// ========================================
+// تمرير الجوال بين اللاعبين
+// ========================================
+
+function pass(voting) {
+
+    if (turn === names.length) {
+        return voting ? results() : discussion();
+    }
+
+    show(
+
+        heading(
+            (voting ? 'التصويت' : 'توزيع الأدوار') +
+            ' · ' +
+            (turn + 1) +
+            ' / ' +
+            names.length
+        ) +
+
+        `
+        <article class="center">
+
+            <p>عطوا الجوال لـ</p>
+
+            <h1>${names[turn]}</h1>
+
+            <small>
+                تأكد إن محد يشوف الشاشة معك
+            </small>
+
+        </article>
+        `
+    );
+
+    button(
+        voting ? 'افتح ورقتي' : 'شوف دورك',
+        voting ? ballot : reveal
+    );
+}
+
+function advance(voting) {
+    turn++;
+    pass(voting);
+}
+
+// ========================================
+// إظهار الدور السري لكل لاعب
+// ========================================
+
+function reveal() {
+
+    const role = order.indexOf(turn);
+    const helper = helpers.includes(turn);
+
+    let title;
+    let text;
+
+    if (role === 0) {
+
+        title = 'أنت الصادق';
+
+        text = rounds[round][0];
+
+    } else if (role === 1) {
+
+        title = 'أنت صاحب المعلومة الغلط';
+
+        text = rounds[round][1];
+
+    } else if (helper) {
+
+        title = 'أنت المعزّز';
+
+        text = `
+            عزّز لـ
+            <b>${names[order[1]]}</b>
+            بدون ما تكشف دورك.
+
+            <br><br>
+
+            معلومته هي
+
+            <br><br>
+
+            «${rounds[round][1]}»
+        `;
+
+    } else {
+
+        title = 'أنت من الجمهور';
+
+        text = `
+            اسمع الاثنين واسألهم،
+            وبعد النقاش اختَر مين تتوقع يقول الصح.
+        `;
+
+    }
+
+    show(
+
+        heading(names[turn]) +
+
+        `
+        <article>
+
+            <h2>${title}</h2>
+
+            <p>${text}</p>
+
+            ${
+                role < 2
+                ? '<small>احفظ المعلومة وقلها بأسلوبك وقت النقاش.</small>'
+                : ''
+            }
+
+        </article>
+        `
+    );
+
+    button('إخفاء ومتابعة', () => advance(false));
+}
+
+// ========================================
+// مرحلة النقاش
+// ========================================
+
+function discussion() {
+
+    show(
+
+        heading('النقاش') +
+
+        `
+        <article>
+
+            <h2>الحين نسمع منكم</h2>
+
+            <p>
+                يبدأ
+                <b>${names[speakers[0]]}</b>
+            </p>
+
+            <p>
+                وبعده
+                <b>${names[speakers[1]]}</b>
+            </p>
+
+            كل واحد يقول معلومته،
+            والباقين يسألون ويناقشون.
+
+            <br><br>
+
+            إذا خلصتوا، مرّروا الجوال على الكل.
+
+        </article>
+        `
+    );
+
+    turn = 0;
+
+    button('ابدأ التصويت', () => pass(true));
+}
+
+// ========================================
+// التصويت الفردي السري
+// ========================================
+
+function ballot() {
+
+    show(heading(names[turn]));
+
+    // منع أصحاب المعلومات والمعززين من التصويت
+
+    if (order.indexOf(turn) < 2 + helpers.length) {
+
+        panel.insertAdjacentHTML(
+            'beforeend',
+            `
+            <article>
+
+                <h2>التصويت للجمهور فقط</h2>
+
+                اقفل ورقتك بدون ما تكشف دورك.
+
+            </article>
+            `
+        );
+
+        button('إغلاق ومتابعة', () => advance(true));
+
+        return;
+    }
+
+    panel.insertAdjacentHTML(
+        'beforeend',
+        `
+        <article class="center">
+
+            <h2>مين الصادق؟</h2>
+
+            <p>اختَر شخص واحد فقط</p>
+
+        </article>
+        `
+    );
+
+    for (const player of speakers) {
+
+        button(
+
+            names[player],
+
+            () => {
+
+                votes[order.indexOf(player)]++;
+
+                advance(true);
+            },
+
+            'alt'
+        );
+    }
+}
+
+// ========================================
+// نتائج الجولة وكشف الأدوار
+// ========================================
+
+function results() {
+
+    const total = votes[0] + votes[1];
+
+    correct.push(votes[0]);
+
+    const [
+        truth,
+        lie,
+        fix,
+        source,
+        proof
+    ] = rounds[round];
+
+    let title;
+
+    if (votes[0] === votes[1]) {
+
+        title = 'تعادل!';
+
+    } else if (votes[0] > votes[1]) {
+
+        title = 'الأغلبية عرفوا الصادق!';
+
+    } else {
+
+        title = 'الخدعة مشت على الأغلبية!';
+
+    }
+
+    show(
+
+        heading('كشف الأدوار') +
+
+        `
+        <h2>${title}</h2>
+
+        <article>
+
+            <b class="good">
+                ✅ صاحب المعلومة الصحيحة
+            </b>
+
+            <h2>${names[order[0]]}</h2>
+
+            <p>
+                حصل على ${votes[0]} من ${total} أصوات
+            </p>
+
+            <p>${truth}</p>
+
+            <a
+                target="_blank"
+                rel="noopener"
+                href="${source}"
+            >
+                مصدر المعلومة
+            </a>
+
+        </article>
+
+        <article>
+
+            <b class="bad">
+                ❌ صاحب المعلومة الخاطئة
+            </b>
+
+            <h2>${names[order[1]]}</h2>
+
+            <p>
+                حصل على ${votes[1]} من ${total} أصوات
+            </p>
+
+            <p>${lie}</p>
+
+            <b>وش الصحيح؟</b>
+
+            <p>${fix}</p>
+
+            <a
+                target="_blank"
+                rel="noopener"
+                href="${proof}"
+            >
+                مصدر التصحيح
+            </a>
+
+        </article>
+
+        <article class="center">
+
+            <h2>المعزّز 👀</h2>
+
+            <p>
+                ${helpers.map(i => names[i]).join(' و ')}
+            </p>
+
+        </article>
+        `
+    );
+
+    if (round < rounds.length - 1) {
+
+        button('الجولة التالية', () => {
+
+            round++;
+
+            startRound();
+        });
+
+    } else {
+
+        button('النتيجة النهائية', finish);
+
+    }
+}
+
+// ========================================
+// النتائج النهائية
+// ========================================
+
+function finish() {
+
+    const count = names.length - helpers.length - 2;
+
+    const totalCorrect = correct.reduce(
+        (sum, number) => sum + number,
+        0
+    );
+
+    const totalVotes = count * rounds.length;
+
+    show(`
+
+        <div class="center">
+
+            <h1>خلصت اللعبة! 🎉</h1>
+
+        </div>
+
+        <article>
+
+            <h2>
+                الجمهور عرف الصادق في
+                ${totalCorrect}
+                من
+                ${totalVotes}
+                تصويت
+            </h2>
+
+            ${correct.map((number, index) => `
+
+                <div class="row">
+
+                    <span>
+                        الجولة ${index + 1}
+                    </span>
+
+                    <b>
+                        ${number} من ${count} صح
+                    </b>
+
+                </div>
+
+            `).join('')}
+
+        </article>
+
+    `);
+
+    button('الرجوع للأسماء', editPlayers);
+}
+
+// ========================================
+// تشغيل اللعبة
+// ========================================
+
+setup();
+
 </script>
+
+</body>
 </html>
