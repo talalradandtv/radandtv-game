@@ -1,198 +1,329 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مين الصادق؟</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2B2A2D">
+
+<title>مين الصادق؟ | الإذاعة والتلفاز</title>
 
 <style>
+
+:root {
+    --red: #B10510;
+    --black: #2B2A2D;
+    --olive: #6D6E4C;
+    --light: #A4A582;
+    --white: #FAF9F5;
+}
+
 * {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
     margin: 0;
-    background: #201837;
-    color: #fff9ed;
-    font: 17px/1.7 Tahoma, Arial, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.8;
 }
 
 main {
-    width: min(100%, 520px);
+    max-width: 500px;
     margin: auto;
-    padding: 22px 18px 45px;
-}
-
-header, .row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    padding: 20px;
+    min-height: 100vh;
 }
 
 header {
-    margin-bottom: 24px;
-    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #ffffff25;
+    padding-bottom: 15px;
 }
 
-h1, h2, p {
-    margin: 0 0 15px;
+.logo {
+    width: 95px;
+    display: block;
+    border-radius: 4px;
 }
 
 h1 {
-    font-size: clamp(34px, 10vw, 50px);
-    line-height: 1.3;
+    font-size: 38px;
+    line-height: 1.4;
+    margin: 15px 0;
 }
 
-small, summary {
-    color: #d2c7ef;
+h2 {
+    font-size: 25px;
+    margin: 10px 0;
 }
 
-summary {
-    cursor: pointer;
+p {
+    font-size: 18px;
+    margin: 10px 0;
 }
 
-button, input {
-    font: inherit;
-    color: inherit;
-    border: 0;
-    border-radius: 15px;
-    padding: 11px 15px;
-    width: 100%;
-    min-height: 49px;
-}
-
-button {
-    cursor: pointer;
-    background: #d4fa68;
-    color: #201837;
-    font-weight: bold;
-    margin-top: 12px;
-    box-shadow: 0 4px #97b542;
-}
-
-button:active {
-    transform: translateY(2px);
-}
-
-button:disabled {
-    opacity: 0.4;
-    cursor: default;
-}
-
-button.alt, .mini {
-    background: #453960;
-    color: white;
-    box-shadow: none;
-}
-
-.mini {
-    width: auto;
+small {
     font-size: 14px;
-    margin: 0;
-    min-height: 36px;
-    padding: 6px 12px;
-}
-
-input {
-    background: #372c51;
-    border: 1px solid #62537e;
-    margin: 4px 0;
-}
-
-input:focus, button:focus-visible {
-    outline: 3px solid #ffb56e;
-}
-
-article {
-    border-radius: 26px;
-    background: #fff8e9;
-    color: #261d3b;
-    margin: 22px 0;
-    padding: 25px 20px;
-    overflow-wrap: anywhere;
-    box-shadow: 0 6px #b9a7df;
-}
-
-article p {
-    font-size: 20px;
-}
-
-article small, article a {
-    color: #564182;
-}
-
-strong, header span {
-    color: #d4fa68;
-}
-
-details {
-    margin-top: 24px;
-}
-
-.bad {
-    color: #aa3547;
-}
-
-.good {
-    color: #126747;
-}
-
-.row {
-    margin: 7px 0;
-    overflow-wrap: anywhere;
-}
-
-.art {
-    display: flex;
-    justify-content: center;
-    padding: 21px 0 29px;
-    direction: ltr;
-}
-
-.art b {
-    display: grid;
-    place-items: center;
-    width: 89px;
-    height: 110px;
-    border: 4px solid #201837;
-    border-radius: 18px;
-    background: #b69aff;
-    color: #211737;
-    font: bold 69px Arial;
-    transform: rotate(-14deg);
-    box-shadow: 0 4px #100921;
-}
-
-.art b + b {
-    background: #ff996b;
-    transform: rotate(13deg);
-    margin-left: -17px;
-}
-
-.art b i {
-    display: block;
-    width: 53px;
-    height: 29px;
-    background: white;
-    border-radius: 100%;
-    position: relative;
-}
-
-.art i:after {
-    content: '';
-    position: absolute;
-    left: 13px;
-    top: 2px;
-    width: 25px;
-    height: 25px;
-    background: #201837;
-    border-radius: 50%;
+    color: #D9D9CF;
 }
 
 .center {
     text-align: center;
 }
+
+button {
+    display: block;
+    width: 100%;
+    min-height: 55px;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: var(--red);
+    color: white;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 12px 0;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    background: #474649;
+    color: #BBBBBB;
+    cursor: default;
+}
+
+.secondary {
+    background: var(--light);
+    color: var(--black);
+}
+
+.outline {
+    background: transparent;
+    border: 1px solid var(--light);
+    color: var(--white);
+}
+
+.mini {
+    width: auto;
+    padding: 7px 14px;
+    min-height: 36px;
+    font-size: 14px;
+    margin: 0;
+    background: transparent;
+    border: 1px solid #FFFFFF40;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    margin: 6px 0;
+    background: var(--white);
+    color: var(--black);
+    font-family: inherit;
+    font-size: 17px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--light);
+}
+
+.card {
+    background: var(--white);
+    color: var(--black);
+    padding: 24px 20px;
+    border-radius: 22px;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.card small {
+    color: var(--olive);
+}
+
+.card p {
+    font-size: 20px;
+}
+
+.hint {
+    margin-top: 20px;
+    background: #E9E9DC;
+    border-right: 5px solid var(--olive);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.account {
+    background: var(--light);
+    color: var(--black);
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.progress {
+    height: 8px;
+    background: #2B2A2D30;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    background: var(--red);
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.round-label {
+    color: var(--light);
+    font-weight: bold;
+}
+
+.timer {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 30px auto;
+    font-size: 55px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    direction: ltr;
+    background:
+        radial-gradient(
+            closest-side,
+            var(--black) 88%,
+            transparent 89%
+        ),
+        conic-gradient(
+            var(--light) var(--progress, 100%),
+            #48474A 0
+        );
+}
+
+.timer.warning {
+    background:
+        radial-gradient(
+            closest-side,
+            var(--black) 88%,
+            transparent 89%
+        ),
+        conic-gradient(
+            var(--red) var(--progress, 100%),
+            #48474A 0
+        );
+}
+
+.good {
+    color: #50643A;
+}
+
+.bad {
+    color: var(--red);
+}
+
+a {
+    color: var(--red);
+    font-size: 15px;
+}
+
+details {
+    margin: 20px 0;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--light);
+    font-weight: bold;
+}
+
+.error {
+    color: #FFB8B8;
+    font-size: 15px;
+}
+
+.deck {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: ltr;
+    padding: 50px 0;
+}
+
+.deck div {
+    width: 110px;
+    height: 145px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--olive);
+    color: white;
+    font-size: 75px;
+    font-weight: bold;
+    transform: rotate(-15deg);
+    box-shadow: 0 10px 25px #00000045;
+    outline: 1px solid #FFFFFF80;
+    outline-offset: -8px;
+}
+
+.deck div + div {
+    background: var(--red);
+    transform: rotate(13deg);
+    margin-left: -18px;
+}
+
+.big-number {
+    font-size: 52px;
+    font-weight: bold;
+    color: var(--red);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#screen {
+    animation: appear 0.25s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 </style>
 </head>
 
@@ -201,172 +332,955 @@ details {
 <main>
 
     <header>
-        <span>مين الصادق؟</span>
-        <button class="mini" id="reset" hidden>
-            إنهاء اللعب
+
+        <img
+            class="logo"
+            src="https://drive.google.com/thumbnail?id=16wUz1BnhSsvDOwipxRltwtxbDvetUMsM&sz=w1000"
+            alt="الإذاعة والتلفاز"
+        >
+
+        <b>مين الصادق؟</b>
+
+        <button id="reset" class="mini" hidden>
+            إنهاء
         </button>
+
     </header>
 
-    <div id="screen" aria-live="polite"></div>
+    <div id="balance" hidden></div>
+
+    <div id="screen"></div>
 
 </main>
 
 <script>
 
-// ========================================
-// بنك المعلومات والجولات الخمس المعتمدة
-// ========================================
+// =======================================
+// إعدادات الحسابات
+// توضع بيانات Supabase هنا لاحقًا
+// =======================================
 
-const rounds = [
+const SUPABASE_URL = "";
+const PUBLISHABLE_KEY = "";
 
-    // الجولة الأولى
-    [
-        'عام ١٩١٣، عائلة أمريكية أرسلت طفلها الرضيع لبيت جدته عن طريق البريد، ووصّله ساعي البريد بنفسه!',
+// =======================================
+// إعدادات الوقت بالثواني
+// =======================================
 
-        'أول كاميرا ويب في التاريخ اخترعها طلاب جامعة كامبريدج عشان يعرفون إذا الدكتور موجود في مكتبه قبل يروحون له.',
+const CARD_TIME = 10;
+const SPEAKER_TIME = 60;
+const DISCUSSION_TIME = 60;
 
-        'باحثون في كامبريدج وجّهوا الكاميرا لإبريق القهوة عشان يعرفون إذا باقي فيه قهوة قبل ما يروحون له.',
+// =======================================
+// المعلومات الصحيحة — 20 معلومة
+// =======================================
 
-        'https://news.usps.com/2016/06/22/tots-in-transit/',
+const truths = [
 
-        'https://www.guinnessworldrecords.com/world-records/114885-first-webcam'
-    ],
+{
+    text: "أول منتج انباع على موقع eBay كان قلم ليزر خربان، وانباع بحوالي ١٥ دولار.",
+    source: "https://www.guinnessworldrecords.com/world-records/first-transaction-on-ebay"
+},
 
-    // الجولة الثانية
-    [
-        'اختُرع بلاستيك الفقاعات اللي نستخدمه لتغليف الشحنات بالأساس عشان يكون ورق جدران.',
+{
+    text: "عام ٢٠١٠، دفع مبرمج ١٠ آلاف بيتكوين مقابل حبتين بيتزا.",
+    source: "https://www.guinnessworldrecords.com/world-records/696240-first-commercial-bitcoin-transaction"
+},
 
-        'أول منتج في العالم تم مسح الباركود الخاص فيه عند الكاشير كان علبة كوكاكولا.',
+{
+    text: "اختُرع رمز QR في اليابان لتسهيل متابعة قطع السيارات داخل المصانع.",
+    source: "https://www.denso-wave.com/qr2019/en/"
+},
 
-        'أول منتج كان علبة علك ريجلي عام ١٩٧٤ في سوبرماركت بأوهايو.',
+{
+    text: "شركة نينتندو تأسست عام ١٨٨٩، وكانت تصنع أوراق اللعب قبل ظهور ألعاب الفيديو بعقود.",
+    source: "https://careers.nintendo.com/our-history/"
+},
 
-        'https://blog.library.si.edu/blog/2010/01/25/bubble-wrap-appreciation-day/',
+{
+    text: "فيه رجل أمريكي اسمه تشارلز أوزبورن استمرت معه الحازوقة لمدة ٦٨ سنة، وسجلت حالته في موسوعة غينيس.",
+    source: "https://www.guinnessworldrecords.com/news/2023/7/extreme-measures-person-with-68-year-attack-of-hiccups-took-to-try-and-stop-them-754877"
+},
 
-        'https://support.gs1.org/support/solutions/articles/43000734073-gs1-historical-timeline'
-    ],
+{
+    text: "خلال الحرب العالمية الثانية، استُخدم الجبس المطلي لصناعة جوائز الأوسكار لمدة ثلاث سنوات بسبب نقص المعادن.",
+    source: "https://www.oscars.org/sites/oscars/files/93aa_oscar_history.pdf"
+},
 
-    // الجولة الثالثة
-    [
-        'اسم تقنية البلوتوث مأخوذ من لقب ملك إسكندنافي عاش قبل أكثر من ألف سنة.',
+{
+    text: "في أولمبياد أمستردام عام ١٩٢٨، حصل المهندس الهولندي يان فيلس على ميدالية ذهبية أولمبية بسبب تصميمه للملعب اللي استضاف نفس الأولمبياد.",
+    source: "https://www.olympedia.org/athletes/921153"
+},
 
-        'مؤسس شركة ليغو اختار اسم شركته من اللغة اللاتينية لأن معناه «أنا أُجمّع».',
+{
+    text: "أقصر حرب مسجلة في التاريخ انتهت خلال ٤٥ دقيقة تقريبًا، وكانت بين بريطانيا وزنجبار عام ١٨٩٦.",
+    source: "https://www.guinnessworldrecords.com/world-records/65353-shortest-war"
+},
 
-        'الاسم مأخوذ من كلمتين دنماركيتين تعنيان «العب جيدًا»، واكتشفوا المعنى اللاتيني لاحقًا بالصدفة.',
+{
+    text: "عام ١٧٨٣، أُرسل خروف وبطة وديك معًا في رحلة تجريبية على متن منطاد.",
+    source: "https://www.guinnessworldrecords.com/world-records/first-living-creatures-to-take-flight-in-a-man-made-craft"
+},
 
-        'https://www.bluetooth.com/about-us/bluetooth-origin/',
+{
+    text: "أول أغنية عُزفت في الفضاء كانت أغنية Jingle Bells عام ١٩٦٥.",
+    source: "https://www.guinnessworldrecords.com/world-records/105444-first-song-played-in-space"
+},
 
-        'https://www.lego.com/es-ar/history/articles/a-new-reality'
-    ],
+{
+    text: "العاصمة التايلندية بانكوك لها اسم رسمي طويل يصل إلى ١٦٨ حرفًا وفق إحدى طرق كتابته بالحروف اللاتينية المسجلة في غينيس.",
+    source: "https://www.guinnessworldrecords.com/world-records/67273-longest-place-name"
+},
 
-    // الجولة الرابعة
-    [
-        'في أول حفل أوسكار بالتاريخ، أعلنوا أسماء الفائزين قبل إقامة الحفل بثلاثة أشهر.',
+{
+    text: "عند غروب الشمس على كوكب المريخ، يظهر اللون الأزرق حول الشمس.",
+    source: "https://science.nasa.gov/resource/color-variations-in-the-sky-at-sunset/"
+},
 
-        'السبب في تغيير لون كرات التنس من الأبيض إلى الأصفر هو أن اللاعبين كانوا يواجهون صعوبة في تمييز الكرة عن ملابس خصومهم البيضاء.',
+{
+    text: "الفراشات تستطيع تذوق الطعام عن طريق أقدامها.",
+    source: "https://www.nhm.ac.uk/discover/how-to-make-simple-butterfly-feeder.html"
+},
 
-        'الأصفر كان أوضح للمشاهدين على التلفزيون، وهذا سبب اعتماده.',
+{
+    text: "لو استخرجنا جميع الأملاح الموجودة في المحيطات ووزعناها بالتساوي على اليابسة، بتتغطى بطبقة ملح ارتفاعها أكثر من ١٥٠ مترًا بحسب بعض التقديرات.",
+    source: "https://www.usgs.gov/faqs/why-ocean-salty"
+},
 
-        'https://www.oscars.org/sites/oscars/files/94aa_presentation_history.pdf',
+{
+    text: "عام ١٨٩٣، اضطرت المحكمة العليا الأمريكية للفصل في قضية لتحديد ما إذا كانت الطماطم فاكهة أو خضارًا لأغراض الرسوم الجمركية.",
+    source: "https://tile.loc.gov/storage-services/service/ll/usrep/usrep149/usrep149304/usrep149304.pdf"
+},
 
-        'https://www.itftennis.com/media/2280/balls-history-of-tennis-balls.pdf'
-    ],
+{
+    text: "أول فيلم رسوم متحركة طويل في التاريخ أُنتج في الأرجنتين عام ١٩١٧.",
+    source: "https://www.guinnessworldrecords.com/world-records/first-full-length-cartoon"
+},
 
-    // الجولة الخامسة
-    [
-        'أحد أسباب وصول مسافة الماراثون إلى ٤٢ كيلومترًا و١٩٥ مترًا هو رغبة المنظمين في تمكين أطفال العائلة الملكية البريطانية من مشاهدة انطلاقة السباق من القصر.',
+{
+    text: "لو كنت واقفًا على سطح كوكب الزهرة، بتشوف الشمس تشرق من الغرب.",
+    source: "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/venus_answer.html"
+},
 
-        'أول إشارة مرور ثلاثية الألوان بأربعة اتجاهات في العالم اخترعها مهندس بريطاني بعد ما تعرض لحادث سير في أحد تقاطعات لندن.',
+{
+    text: "الدلافين قارورية الأنف تمتلك صفارات مميزة تعرّف بهوية كل واحد منها، تشبه فكرة الأسماء عند البشر.",
+    source: "https://repository.library.noaa.gov/view/noaa/58538/noaa_58538_DS1.pdf"
+},
 
-        'صمّمها شرطي المرور الأمريكي ويليام بوتس في ديترويت عام ١٩٢٠.',
+{
+    text: "مخترع الهاتف الجوال المحمول أجرى أول مكالمة منه مع منافسه في الشركة الأخرى.",
+    source: "https://www.guinnessworldrecords.com/world-records/first-cellular-phone"
+},
 
-        'https://worldathletics.org/disciplines/relays/marathon',
-
-        'https://www.thehenryford.org/collections/explore/artifact/227457'
-    ]
+{
+    text: "أحد أوائل البشر الذين ظهروا في صورة فوتوغرافية دخل التاريخ لأنه وقف في الشارع ينتظر تلميع حذائه.",
+    source: "https://www.guinnessworldrecords.com/world-records/107088-first-photograph-of-a-human"
+}
 
 ];
 
-// ========================================
-// متغيرات اللعبة
-// ========================================
+// =======================================
+// المعلومات الخاطئة — 20 معلومة
+// مع التلميحات والتصحيح والمصادر
+// =======================================
 
-const panel = document.querySelector('#screen');
-const reset = document.querySelector('#reset');
+const lies = [
+
+{
+    text: "أول ثلاثة أرقام في الباركود تكشف لك الدولة اللي صُنع فيها المنتج، حتى لو حاولت الشركة إخفاء بلد التصنيع.",
+
+    hint: "الجمارك تحتاج طريقة سريعة لمعرفة منشأ آلاف المنتجات.",
+
+    fix: "الأرقام تشير إلى جهة تخصيص الباركود، ولا تحدد بلد التصنيع.",
+
+    source: "https://support.gs1.org/support/solutions/articles/43000734188"
+},
+
+{
+    text: "سماعات عزل الضوضاء تستخدم ذبذبات تخدّر مؤقتًا استجابة الأذن للأصوات المحيطة.",
+
+    hint: "عشان كذا بعض الناس يحسون بضغط في الأذن عند تشغيل العزل.",
+
+    fix: "العزل النشط يعتمد على توليد موجات صوتية معاكسة للضوضاء.",
+
+    source: "https://sites.millersville.edu/tgilani/pdf/Sp-2020/PHYS%20131/Lectures/131-17-A-1.pdf"
+},
+
+{
+    text: "صوت البحر اللي تسمعه لما تحط الصدفة على أذنك هو صوت تدفق الدم داخل الأوعية الدموية القريبة من أذنك.",
+
+    hint: "الصدفة تعمل مثل السماعة الطبية وتضخم الأصوات الداخلية للجسم.",
+
+    fix: "التفسير الأرجح هو تضخيم بعض ترددات الأصوات المحيطة داخل الصدفة.",
+
+    source: "https://alumni.berkeley.edu/california-magazine/july-august-2007-summer-travel-issue/glad-you-asked/"
+},
+
+{
+    text: "الحفر الصغيرة الموجودة على كرة الغولف صُممت عشان تمتص قوة اصطدام المضرب وتحمي الكرة من التشقق.",
+
+    hint: "توزيع الصدمة على مئات التجاويف يقلل الضغط على نقطة واحدة.",
+
+    fix: "الحفر تحسن الخصائص الهوائية للكرة وتساعدها على الطيران لمسافة أطول.",
+
+    source: "https://www.usga.org/content/dam/usga/pdf/science-of-golf/middle-school/The%20Ball/aerodynamics_full_toolkit_MS.pdf"
+},
+
+{
+    text: "السبب اللي يخليك تدمع عند تقطيع البصل هو أن جزيئات صغيرة جدًا من العصارة تدخل العين وتخدش سطحها.",
+
+    hint: "كلما كان السكين أقل حدة، تنضغط البصلة ويتطاير منها رذاذ أكثر.",
+
+    fix: "التقطيع يطلق مركبًا كيميائيًا متطايرًا يهيج العين.",
+
+    source: "https://www.loc.gov/everyday-mysteries/categories/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/"
+},
+
+{
+    text: "عيون القطط تخزن ضوء الشمس خلال النهار وتطلقه تدريجيًا في الليل عشان يساعدها على الرؤية.",
+
+    hint: "نفس فكرة المواد الفسفورية اللي تشحنها بالنور وتضيء في الظلام.",
+
+    fix: "لمعان عيون القطط ينتج عن انعكاس الضوء بواسطة طبقة عاكسة داخل العين.",
+
+    source: "https://tile.loc.gov/storage-services/service/gdc/gdcscd/00/03/63/81/11/5/00036381115/00036381115.pdf"
+},
+
+{
+    text: "الطيور تقدر توقف على أسلاك الكهرباء لأن أقدامها تحتوي على طبقة طبيعية عازلة تمنع انتقال الكهرباء إلى جسمها.",
+
+    hint: "لاحظ أن أقدام الطيور جافة ومغطاة بحراشف تشبه المواد العازلة.",
+
+    fix: "عند وقوف الطائر على سلك واحد يكون فرق الجهد بين قدميه ضئيلًا جدًا.",
+
+    source: "https://engineering.mit.edu/ask-an-engineer/how-do-birds-sit-on-high-voltage-power-lines-without-getting-electrocuted"
+},
+
+{
+    text: "موسوعة غينيس تمنح حامل الرقم القياسي مكافأة مالية سنوية تتوقف بمجرد كسر رقمه.",
+
+    hint: "المكافأة تحفز صاحب الرقم على المحافظة عليه وتطويره باستمرار.",
+
+    fix: "موسوعة غينيس لا تدفع مكافآت مالية مقابل تحقيق الأرقام القياسية.",
+
+    source: "https://www.guinnessworldrecords.com/records/faqs"
+},
+
+{
+    text: "قطرات المطر تتخذ شكل الدمعة أثناء سقوطها لأن الجاذبية تسحب الجزء السفلي منها أسرع من الجزء العلوي.",
+
+    hint: "نفس الشكل اللي نشوفه قبل ما تنفصل قطرة الموية عن الصنبور.",
+
+    fix: "القطرات الصغيرة شبه كروية، والكبيرة تتسطح من الأسفل بسبب مقاومة الهواء.",
+
+    source: "https://www.usgs.gov/water-science-school/science/are-raindrops-shaped-teardrops"
+},
+
+{
+    text: "النعناع يخفض درجة حرارة الفم فعليًا عن طريق تسريع تبخر اللعاب.",
+
+    hint: "نفس طريقة تبريد الجسم عن طريق تبخر العرق.",
+
+    fix: "المنثول ينشط مستقبلات الإحساس بالبرودة.",
+
+    source: "https://medschool.duke.edu/news/door-cold"
+},
+
+{
+    text: "في سباقات الـ١٠٠ متر، يُمنع العداء من مد يده للأمام عند خط النهاية، ويُستبعد إذا فعل ذلك عمدًا.",
+
+    hint: "عشان ما تكون الأفضلية لأصحاب الأذرع الطويلة.",
+
+    fix: "تحديد الفائز يعتمد على عبور الجذع، ومد اليد وحده لا يؤدي للاستبعاد.",
+
+    source: "https://worldathletics.org/disciplines/sprint/100-metres"
+},
+
+{
+    text: "موقع IMDb يرتب أسماء الممثلين في قائمة طاقم الفيلم تلقائيًا بحسب مجموع الدقائق اللي ظهر فيها كل ممثل.",
+
+    hint: "عشان يكون ترتيب الأبطال عادلًا بعيدًا عن شهرتهم وأجورهم.",
+
+    fix: "يعتمد ترتيب القائمة الكاملة على ترتيب الأسماء في تترات العمل عند توفرها.",
+
+    source: "https://help.imdb.com/article/imdb/discover-watch/credit-order/G5SP7WZEBUNM29BJ"
+},
+
+{
+    text: "في عصر السينما الصامتة، كانت دور السينما توزع كتيبات موسيقية على الجمهور ليغنوا معًا، وكانت هذه الطريقة الأساسية للمرافقة الموسيقية.",
+
+    hint: "كانت الكلمات تعرض بين المشاهد عشان يعرف الجمهور متى يبدأ الغناء.",
+
+    fix: "كانت المرافقة الموسيقية تعتمد على العازفين والعروض الموسيقية الحية.",
+
+    source: "https://www.loc.gov/collections/silent-film-scores-and-arrangements/articles-and-essays/photoplay-albums-for-silent-film-scores/"
+},
+
+{
+    text: "خلال أول ١٣ سنة من جائزة نوبل للسلام، كانت اللجنة تنشر أسماء المرشحين في الصحف وتفتح باب الاعتراض عليهم قبل إعلان الفائز.",
+
+    hint: "ألغيت الفكرة مع اندلاع الحرب العالمية الأولى عام ١٩١٤ بسبب الضغوط السياسية.",
+
+    fix: "تخضع إجراءات الترشيح للسرية، وتتاح وثائق الترشيحات وفق قاعدة الخمسين عامًا.",
+
+    source: "https://link.springer.com/article/10.1007/s11673-010-9248-0"
+},
+
+{
+    text: "في كرة القدم، إذا رمى الحارس الكرة بيده من داخل منطقة الجزاء ودخلت مباشرة في مرمى الخصم، يُحتسب الهدف بشرط أن تلامس الأرض قبل دخولها.",
+
+    hint: "ملامسة الأرض تنهي أثر الرمية المباشرة وتجعل الكرة في حالة لعب طبيعية.",
+
+    fix: "تحتسب ركلة مرمى للفريق المنافس إذا دخلت رمية الحارس دون لمس لاعب آخر.",
+
+    source: "https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/"
+},
+
+{
+    text: "الخطوط البيضاء اللي تتركها الطائرات تنتج عن احتكاك جسم الطائرة بالهواء وتحول الرطوبة الملتصقة بسطحها إلى مسحوق جليدي.",
+
+    hint: "سرعة الطائرة العالية وبرودة الجو في الارتفاعات الكبيرة تساعد على حدوث الظاهرة.",
+
+    fix: "خطوط التكاثف المعتادة تتكون من بلورات جليد نتيجة تكاثف وتجمد بخار الماء في عادم المحركات.",
+
+    source: "https://www-angler.larc.nasa.gov/sass/contrail_factsheet.pdf"
+},
+
+{
+    text: "أوراق الأشجار تصفر في الخريف لأن الشجرة تسحب الصبغة الخضراء من الأوراق وتخزنها داخل الجذع لاستخدامها في الربيع.",
+
+    hint: "الشجرة تحاول توفير الطاقة والمواد الغذائية قبل تساقط أوراقها.",
+
+    fix: "يتحلل الكلوروفيل وتظهر الأصباغ الأخرى الموجودة في الأوراق.",
+
+    source: "https://www.si.edu/stories/why-do-leaves-change-color-fall"
+},
+
+{
+    text: "رائحة التراب بعد المطر تنتج عن خروج الهواء القديم المحتبس بين حبيبات التربة منذ آخر مرة هطل فيها المطر.",
+
+    hint: "الموية تدخل الفراغات الموجودة في التربة وتطرد الهواء المخزن فيها.",
+
+    fix: "من أبرز أسباب الرائحة مركب الجيوسمين الذي تنتجه كائنات دقيقة في التربة.",
+
+    source: "https://www.beg.utexas.edu/sites/default/files/media/0000/0808/The%20Scent%20of%20Rain.pdf"
+},
+
+{
+    text: "المايكرويف يسخن الطعام من الداخل إلى الخارج لأن الموجات تتجمع في مركز الطعام ثم تنتشر الحرارة باتجاه الأطراف.",
+
+    hint: "أحيانًا تمسك الصحن وتحس إنه بارد، بينما الأكل داخله حار جدًا.",
+
+    fix: "التسخين قد يكون متفاوتًا، وفي الأطعمة السميكة تنتقل الحرارة إلى الداخل بالتوصيل الحراري.",
+
+    source: "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens"
+},
+
+{
+    text: "جهاز AirTag من أبل يحتوي على شريحة اتصال عالمية مخفية، تتكفل أبل بدفع رسومها لشركات الاتصالات حول العالم.",
+
+    hint: "كيف تقدر تتابع شنطتك وهي بدولة ثانية وأنت جالس بالرياض؟",
+
+    fix: "يعتمد الجهاز على البلوتوث وأجهزة شبكة Find My القريبة منه لإرسال موقعه.",
+
+    source: "https://www.apple.com/airtag/"
+}
+
+];
+
+// =======================================
+// متغيرات اللعبة
+// =======================================
+
+const screen = document.getElementById("screen");
+const balance = document.getElementById("balance");
+const reset = document.getElementById("reset");
 
 let names = [];
-let round = 0;
-let order = [];
+let currentRound = 0;
+let roundLimit = 5;
+
+let roles = [];
 let speakers = [];
 let helpers = [];
-let turn = 0;
-let votes = [];
-let correct = [];
 
-// ========================================
-// عرض الشاشات والأزرار
-// ========================================
+let turn = 0;
+let votes = [0, 0];
+let resultsHistory = [];
+
+let currentTruth = null;
+let currentLie = null;
+
+let timer = null;
+let remaining = 20;
+let accountName = "";
+
+let guest = true;
+let guestTruths = [];
+let guestLies = [];
+
+let client = null;
+let owner = null;
+let requestKey = null;
+
+// =======================================
+// أدوات مساعدة
+// =======================================
+
+function arabic(number) {
+    return number.toLocaleString("ar-SA");
+}
+
+function escapeHTML(value) {
+    const element = document.createElement("div");
+    element.textContent = value;
+    return element.innerHTML;
+}
+
+function shuffle(array) {
+
+    const copy = [...array];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+
+    return copy;
+}
 
 function show(html) {
-    panel.innerHTML = html;
+
+    clearInterval(timer);
+
+    screen.innerHTML = html;
+
+    screen.style.animation = "none";
+
+    void screen.offsetHeight;
+
+    screen.style.animation = "appear 0.25s ease";
+
     window.scrollTo(0, 0);
 }
 
-function button(label, action, style = '') {
-    const element = document.createElement('button');
+function button(label, action, className = "") {
 
+    const element = document.createElement("button");
+
+    element.type = "button";
     element.textContent = label;
-    element.className = style;
+
+    element.className = className;
     element.onclick = action;
 
-    panel.append(element);
+    screen.appendChild(element);
+
+    return element;
 }
 
-// ========================================
-// الصفحة الرئيسية وإدخال اللاعبين
-// ========================================
+function updateBalance(number) {
 
-function setup() {
+    remaining = number;
+
+    balance.hidden = false;
+
+    let text = "متبقي لك " + arabic(number) + " جولة";
+
+    if (number === 0) {
+        text = "انتهت جميع الجولات";
+    }
+
+    if (number === 1) {
+        text = "متبقي لك جولة واحدة";
+    }
+
+    if (number === 2) {
+        text = "متبقي لك جولتان";
+    }
+
+    if (number >= 3 && number <= 10) {
+        text = "متبقي لك " + arabic(number) + " جولات";
+    }
+
+    balance.innerHTML = `
+        <div class="account">
+
+            <div class="row">
+
+                <b>${escapeHTML(accountName)}</b>
+
+                <b>${text}</b>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-fill"
+                    style="width:${number / 20 * 100}%">
+                </div>
+
+            </div>
+
+        </div>
+    `;
+}
+
+// =======================================
+// الصفحة الرئيسية وتسجيل الدخول
+// =======================================
+
+function login(register = false) {
+
+    reset.hidden = true;
+    balance.hidden = true;
+
+    names = [];
+    owner = null;
+
+    const connected = SUPABASE_URL && PUBLISHABLE_KEY;
+
+    show(`
+
+        <div class="center">
+
+            <div class="deck">
+                <div>✓</div>
+                <div>؟</div>
+            </div>
+
+            <h1>مين الصادق؟</h1>
+
+            <p>
+                واحد معه الحقيقة والثاني معه حجّة.
+                <br>
+                تقدر تفرّق بينهم؟
+            </p>
+
+            <div class="account">
+                ٥–١٠ لاعبين · جوال واحد · ٢٠ جولة
+            </div>
+
+        </div>
+
+        ${connected ? `
+
+            <form id="loginForm">
+
+                <h2>
+                    ${register ? "إنشاء حساب" : "تسجيل الدخول"}
+                </h2>
+
+                <input
+                    id="username"
+                    placeholder="اسم المستخدم"
+                    maxlength="24"
+                    autocomplete="username"
+                    required
+                >
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="كلمة المرور"
+                    minlength="8"
+                    maxlength="64"
+                    autocomplete="${register ? "new-password" : "current-password"}"
+                    required
+                >
+
+                <div class="error" id="loginError"></div>
+
+                <button type="submit">
+                    ${register ? "إنشاء الحساب" : "دخول"}
+                </button>
+
+            </form>
+
+        ` : ""}
+
+    `);
+
+    if (connected) {
+
+        button(
+
+            register ? "عندي حساب" : "إنشاء حساب جديد",
+
+            () => login(!register),
+
+            "secondary"
+        );
+
+        document.getElementById("loginForm").onsubmit =
+        async event => {
+
+            event.preventDefault();
+
+            const username = document
+                .getElementById("username")
+                .value
+                .trim()
+                .normalize("NFKC")
+                .toLowerCase();
+
+            const password =
+                document.getElementById("password").value;
+
+            const error =
+                document.getElementById("loginError");
+
+            if (!/^[\\p{L}\\p{N}_-]{2,24}$/u.test(username)
+                && !/^[a-zA-Z0-9_\u0600-\u06FF-]{2,24}$/.test(username)) {
+
+                error.textContent =
+                    "اكتب اسم مستخدم بدون مسافات.";
+
+                return;
+            }
+
+            const controls = screen.querySelectorAll("button");
+
+            controls.forEach(b => b.disabled = true);
+
+            try {
+
+                if (!client) {
+
+                    const { createClient } = await import(
+                        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+                    );
+
+                    client = createClient(
+                        SUPABASE_URL,
+                        PUBLISHABLE_KEY,
+                        {
+                            auth: {
+                                persistSession: false,
+                                detectSessionInUrl: false
+                            }
+                        }
+                    );
+                }
+
+                const hash = await crypto.subtle.digest(
+                    "SHA-256",
+                    new TextEncoder().encode(username)
+                );
+
+                const id = Array
+                    .from(new Uint8Array(hash))
+                    .map(n => n.toString(16).padStart(2, "0"))
+                    .join("")
+                    .slice(0, 48);
+
+                const credentials = {
+
+                    email: id + "@players.example.com",
+
+                    password: password
+
+                };
+
+                const response = register
+
+                    ? await client.auth.signUp(credentials)
+
+                    : await client.auth.signInWithPassword(
+                        credentials
+                    );
+
+                if (response.error) {
+
+                    error.textContent = register
+
+                        ? "تعذّر إنشاء الحساب. جرّب اسمًا آخر."
+
+                        : "تأكد من اسم المستخدم وكلمة المرور.";
+
+                    return;
+                }
+
+                if (!response.data.session) {
+
+                    error.textContent =
+                        "يلزم ضبط إعدادات تسجيل الدخول في قاعدة البيانات.";
+
+                    return;
+                }
+
+                guest = false;
+
+                owner = response.data.user.id;
+
+                accountName = username;
+
+                await refreshAccount();
+
+            } catch {
+
+                error.textContent =
+                    "تعذر الاتصال بالخادم.";
+
+            } finally {
+
+                controls.forEach(b => b.disabled = false);
+            }
+        };
+    }
+
+    button(
+
+        connected ? "الدخول كضيف" : "العب الآن",
+
+        startGuest,
+
+        connected ? "outline" : ""
+    );
+
+    screen.insertAdjacentHTML(
+        "beforeend",
+
+        `
+        <div class="center">
+            <small>
+                ${
+                    connected
+                    ? "العب بحسابك لحفظ سجل معلوماتك."
+                    : "وضع الضيف · السجل مؤقت خلال الجلسة."
+                }
+            </small>
+        </div>
+        `
+    );
+}
+
+// =======================================
+// وضع الضيف
+// =======================================
+
+function startGuest() {
+
+    guest = true;
+
+    accountName = "ضيف";
+
+    guestTruths = shuffle(
+        truths.map((_, index) => index)
+    );
+
+    guestLies = shuffle(
+        lies.map((_, index) => index)
+    );
+
+    updateBalance(20);
+
+    setup();
+}
+
+// =======================================
+// مزامنة الحساب
+// =======================================
+
+async function drawCards(key) {
+
+    if (guest) {
+
+        if (!key) {
+
+            return {
+                remaining: guestTruths.length
+            };
+        }
+
+        if (!guestTruths.length) {
+
+            return {
+                remaining: 0,
+                truth: null,
+                lie: null
+            };
+        }
+
+        const truthIndex = guestTruths.pop();
+        const lieIndex = guestLies.pop();
+
+        return {
+            truth: truthIndex + 6,
+            lie: lieIndex + 6,
+            remaining: guestTruths.length
+        };
+    }
+
+    const session = await client.auth.getSession();
+
+    if (session.data.session?.user.id !== owner) {
+        throw new Error("انتهت الجلسة");
+    }
+
+    const response = await client.rpc(
+        "game_draw",
+        {
+            request_key: key
+        }
+    );
+
+    if (response.error || !response.data) {
+        throw new Error("تعذر السحب");
+    }
+
+    return response.data;
+}
+
+async function refreshAccount() {
 
     reset.hidden = true;
 
     show(`
         <div class="center">
-
-            <div class="art">
-                <b>?</b>
-                <b><i></i></b>
-            </div>
-
-            <h1>مين الصادق؟</h1>
-
-            <p>معلومتين، وحدة صح. مين تقدر تقنع؟</p>
-
+            <h2>جاري تحميل حسابك...</h2>
         </div>
+    `);
+
+    try {
+
+        const result = await drawCards(null);
+
+        updateBalance(result.remaining);
+
+        setup();
+
+    } catch {
+
+        show(`
+            <div class="card center">
+                تعذر تحميل سجل الجولات.
+            </div>
+        `);
+
+        button("إعادة المحاولة", refreshAccount);
+
+        button("خروج", logout, "outline");
+    }
+}
+
+async function logout() {
+
+    clearInterval(timer);
+
+    if (!guest && client) {
+
+        try {
+            await client.auth.signOut({
+                scope: "local"
+            });
+        } catch {}
+    }
+
+    client = null;
+
+    login();
+}
+
+// =======================================
+// إدخال أسماء اللاعبين
+// =======================================
+
+function setup() {
+
+    reset.hidden = true;
+
+    if (remaining <= 0) {
+
+        show(`
+
+            <div class="card center">
+
+                <h1>خلصت الجولات!</h1>
+
+                <p>
+                    لعبت جميع المعلومات المتاحة.
+                </p>
+
+                <p>
+                    انتظروا التحديث القادم.
+                </p>
+
+            </div>
+        `);
+
+        button("خروج", logout);
+
+        return;
+    }
+
+    const options = [
+        ...new Set(
+            [5, 10, 15, 20, remaining]
+            .filter(number => number <= remaining)
+        )
+    ];
+
+    show(`
+
+        <h2>مين بيلعب؟</h2>
 
         <div class="row">
-            <b>أسماء اللاعبين</b>
-            <small>٥ إلى ١٠ لاعبين · ٥ جولات</small>
+
+            <small>أسماء اللاعبين</small>
+
+            <small>٥ إلى ١٠ لاعبين</small>
+
         </div>
 
-        <form>
+        <form id="playersForm">
 
-            <div id="fields"></div>
+            <div id="players"></div>
 
             <div class="row">
 
-                <button type="button" class="mini" id="add">
-                    + لاعب
+                <button
+                    type="button"
+                    class="mini"
+                    id="addPlayer">
+                    + إضافة لاعب
                 </button>
 
-                <button type="button" class="mini" id="remove">
+                <button
+                    type="button"
+                    class="mini"
+                    id="removePlayer">
                     حذف الأخير
                 </button>
 
             </div>
 
-            <div role="alert" id="error"></div>
+            <h2>عدد الجولات</h2>
 
-            <button>ابدأ اللعب</button>
+            <select id="roundLimit">
+
+                ${options.map(number => `
+
+                    <option value="${number}">
+                        ${arabic(number)}
+                    </option>
+
+                `).join("")}
+
+            </select>
+
+            <small>
+                تُخصم جولة عند فتح أول بطاقة.
+            </small>
+
+            <div id="error" class="error"></div>
+
+            <button type="submit">
+                ابدأ اللعبة
+            </button>
 
         </form>
 
@@ -375,391 +1289,735 @@ function setup() {
             <summary>كيف نلعب؟</summary>
 
             <p>
-                مرّروا الجوال عشان كل شخص يشوف دوره بالسر.
+                كل لاعب يفتح بطاقته بالسر،
+                ويقدر يخفيها بعد مرور ١٠ ثوانٍ.
             </p>
 
             <p>
-                صاحب المعلومة الصح وصاحب المعلومة الغلط
-                يحاولون يقنعون الجمهور.
+                فيه صاحب معلومة صحيحة،
+                وصاحب معلومة خاطئة،
+                ومعزّز يساعد صاحب المعلومة الخاطئة.
             </p>
 
             <p>
-                المعزّز يساعد صاحب المعلومة الغلط
-                بدون ما يكشف دوره.
+                إذا كان عددكم ٨ أو أكثر،
+                بيكون فيه معزّزين.
             </p>
 
             <p>
-                من ٨ لاعبين يصير عندكم معزّزين.
+                لكل متحدث دقيقة للإقناع،
+                وبعدها دقيقة للنقاش الجماعي.
             </p>
 
             <p>
-                كل واحد من الجمهور يصوّت لشخص واحد،
-                ونحسب كم واحد عرف الصادق بكل جولة.
+                الجمهور يصوت بشكل فردي وسري.
             </p>
-
-            <p>التعادل يبقى تعادل.</p>
 
         </details>
+
     `);
 
-    const fields = panel.querySelector('#fields');
+    const players = document.getElementById("players");
 
-    function update() {
+    function updateButtons() {
 
-        panel.querySelector('#add').disabled =
-            fields.children.length === 10;
+        document.getElementById("addPlayer").disabled =
+            players.children.length >= 10;
 
-        panel.querySelector('#remove').disabled =
-            fields.children.length === 5;
-
+        document.getElementById("removePlayer").disabled =
+            players.children.length <= 5;
     }
 
-    function add(value = '') {
+    function addPlayer(value = "") {
 
-        const input = document.createElement('input');
+        if (players.children.length >= 10) return;
+
+        const input = document.createElement("input");
 
         input.placeholder =
-            'اللاعب ' + (fields.children.length + 1);
+            "اللاعب " + arabic(players.children.length + 1);
 
-        input.setAttribute('aria-label', input.placeholder);
-
-        input.maxLength = 22;
         input.value = value;
 
-        fields.append(input);
+        input.maxLength = 22;
 
-        update();
+        input.required = true;
+
+        players.appendChild(input);
+
+        updateButtons();
     }
 
     for (let i = 0; i < Math.max(5, names.length); i++) {
-        add(names[i]);
+        addPlayer(names[i] || "");
     }
 
-    panel.querySelector('#add').onclick = () => {
-        add();
-        fields.lastChild.focus();
+    document.getElementById("addPlayer").onclick = () => {
+
+        addPlayer();
+
+        players.lastElementChild.focus();
     };
 
-    panel.querySelector('#remove').onclick = () => {
-        fields.lastChild.remove();
-        update();
+    document.getElementById("removePlayer").onclick = () => {
+
+        if (players.children.length > 5) {
+
+            players.lastElementChild.remove();
+
+            updateButtons();
+        }
     };
 
-    panel.querySelector('form').onsubmit = event => {
+    document.getElementById("playersForm").onsubmit =
+    event => {
 
         event.preventDefault();
 
         const entries = Array.from(
-            fields.children,
-            input => input.value.trim().replace(/\s+/g, ' ')
+            players.querySelectorAll("input")
+        ).map(input =>
+            input.value.trim().replace(/\s+/g, " ")
         );
 
         if (
-            entries.includes('') ||
+
+            entries.includes("") ||
+
             new Set(
                 entries.map(name => name.toLowerCase())
             ).size !== entries.length
+
         ) {
 
-            panel.querySelector('#error').textContent =
-                'اكتب لكل لاعب اسم مختلف وعبّ كل الخانات.';
+            document.getElementById("error").textContent =
+                "تأكد أن جميع الأسماء مكتوبة ومختلفة.";
 
             return;
         }
 
-        names = entries.map(name =>
-            name.replaceAll('&', '&amp;')
-                .replaceAll('<', '&lt;')
-                .replaceAll('>', '&gt;')
+        names = entries;
+
+        roundLimit = Number(
+            document.getElementById("roundLimit").value
         );
 
-        round = 0;
-        correct = [];
+        currentRound = 0;
+
+        resultsHistory = [];
 
         reset.hidden = false;
 
         startRound();
     };
+
+    button("تسجيل الخروج", logout, "outline");
 }
 
-// ========================================
-// العودة إلى قائمة اللاعبين
-// ========================================
-
-function editPlayers() {
-
-    names = names.map(name =>
-        name.replaceAll('&lt;', '<')
-            .replaceAll('&gt;', '>')
-            .replaceAll('&amp;', '&')
-    );
-
-    setup();
-}
-
-reset.onclick = () => {
-
-    if (confirm('تنهي اللعب وترجع للأسماء؟')) {
-        editPlayers();
-    }
-
-};
-
-// ========================================
-// التوزيع العشوائي للأدوار
-// ========================================
+// =======================================
+// بدء الجولة وتوزيع الأدوار
+// =======================================
 
 function startRound() {
 
-    order = names.map((_, i) => i);
+    roles = shuffle(
+        names.map((_, index) => index)
+    );
 
-    for (let i = order.length - 1; i > 0; i--) {
+    // roles[0] صاحب المعلومة الصحيحة
+    // roles[1] صاحب المعلومة الخاطئة
 
-        const j = Math.floor(Math.random() * (i + 1));
-
-        [order[i], order[j]] = [order[j], order[i]];
-    }
-
-    // اختيار المتحدث الأول بشكل عشوائي
-
-    speakers = Math.random() < 0.5
-        ? order.slice(0, 2)
-        : [order[1], order[0]];
-
-    // معزز واحد أو معززان حسب عدد اللاعبين
-
-    helpers = order.slice(
+    helpers = roles.slice(
         2,
         names.length >= 8 ? 4 : 3
     );
 
-    votes = [0, 0];
+    speakers = shuffle([
+        roles[0],
+        roles[1]
+    ]);
+
+    currentTruth = null;
+    currentLie = null;
+
     turn = 0;
 
-    pass(false);
+    votes = [0, 0];
+
+    requestKey = crypto.randomUUID();
+
+    passPhone(false);
 }
 
-// ========================================
-// عنوان الجولة
-// ========================================
+function playerName(index) {
+    return escapeHTML(names[index]);
+}
 
-function heading(title) {
+function roundHeader(title) {
 
     return `
+
         <div class="row">
-            <strong>
-                الجولة ${round + 1} من ${rounds.length}
-            </strong>
+
+            <span class="round-label">
+
+                الجولة ${arabic(currentRound + 1)}
+                من ${arabic(roundLimit)}
+
+            </span>
 
             <small>${title}</small>
+
         </div>
+
     `;
 }
 
-// ========================================
-// تمرير الجوال بين اللاعبين
-// ========================================
+// =======================================
+// تمرير الجوال
+// =======================================
 
-function pass(voting) {
+function passPhone(voting) {
 
-    if (turn === names.length) {
-        return voting ? results() : discussion();
+    reset.hidden = false;
+
+    if (turn >= names.length) {
+
+        if (voting) {
+
+            showResults();
+
+        } else {
+
+            discussion(0);
+        }
+
+        return;
     }
 
     show(
 
-        heading(
-            (voting ? 'التصويت' : 'توزيع الأدوار') +
-            ' · ' +
-            (turn + 1) +
-            ' / ' +
-            names.length
+        roundHeader(
+            voting ? "التصويت" : "توزيع الأدوار"
         ) +
 
         `
-        <article class="center">
+        <div class="card center">
 
             <p>عطوا الجوال لـ</p>
 
-            <h1>${names[turn]}</h1>
+            <h1>${playerName(turn)}</h1>
 
             <small>
                 تأكد إن محد يشوف الشاشة معك
             </small>
 
-        </article>
+        </div>
+
+        <div class="center">
+
+            <small>
+                ${arabic(turn + 1)}
+                /
+                ${arabic(names.length)}
+            </small>
+
+        </div>
         `
     );
 
     button(
-        voting ? 'افتح ورقتي' : 'شوف دورك',
-        voting ? ballot : reveal
+
+        voting ? "افتح ورقة التصويت" : "شوف دورك",
+
+        voting ? ballot : openCard
     );
 }
 
-function advance(voting) {
-    turn++;
-    pass(voting);
+// =======================================
+// سحب المعلومات وحفظها
+// =======================================
+
+async function openCard() {
+
+    if (currentTruth && currentLie) {
+
+        revealRole();
+
+        return;
+    }
+
+    reset.hidden = true;
+
+    show(`
+
+        <div class="center">
+            <h2>جاري تجهيز الجولة...</h2>
+        </div>
+
+    `);
+
+    try {
+
+        const data = await drawCards(requestKey);
+
+        updateBalance(data.remaining);
+
+        if (data.truth == null || data.lie == null) {
+
+            show(`
+
+                <div class="card center">
+                    انتهت المعلومات المتاحة.
+                </div>
+
+            `);
+
+            button("العودة", refreshAccount);
+
+            return;
+        }
+
+        currentTruth = truths[data.truth - 6];
+
+        currentLie = lies[data.lie - 6];
+
+        if (!currentTruth || !currentLie) {
+            throw new Error("بيانات غير متوافقة");
+        }
+
+        roundLimit = Math.min(
+            roundLimit,
+            currentRound + 1 + data.remaining
+        );
+
+        revealRole();
+
+    } catch {
+
+        show(`
+
+            <div class="card center">
+
+                <h2>تعذر الاتصال</h2>
+
+                <p>
+                    تأكد من اتصال الإنترنت وأعد المحاولة.
+                </p>
+
+            </div>
+
+        `);
+
+        button("إعادة المحاولة", openCard);
+
+        reset.hidden = false;
+    }
 }
 
-// ========================================
-// إظهار الدور السري لكل لاعب
-// ========================================
+// =======================================
+// المؤقت
+// =======================================
 
-function reveal() {
+function countdown(seconds, render, finished) {
 
-    const role = order.indexOf(turn);
-    const helper = helpers.includes(turn);
+    clearInterval(timer);
 
-    let title;
-    let text;
+    const deadline = Date.now() + seconds * 1000;
+
+    let previous = -1;
+
+    function tick() {
+
+        const left = Math.max(
+            0,
+            Math.ceil((deadline - Date.now()) / 1000)
+        );
+
+        if (left === previous) return;
+
+        previous = left;
+
+        render(left);
+
+        if (left === 0) {
+
+            clearInterval(timer);
+
+            finished();
+        }
+    }
+
+    timer = setInterval(tick, 100);
+
+    tick();
+}
+
+// =======================================
+// إظهار البطاقة السرية
+// =======================================
+
+function revealRole() {
+
+    reset.hidden = true;
+
+    const role = roles.indexOf(turn);
+
+    let title = "";
+    let text = "";
+    let hint = "";
 
     if (role === 0) {
 
-        title = 'أنت الصادق';
+        title = "أنت الصادق";
 
-        text = rounds[round][0];
+        text = currentTruth.text;
+
+        hint = `
+            <div class="hint">
+                <b>مهمتك</b>
+                <br>
+                أقنع الجمهور إن معلومتك صحيحة،
+                حتى لو كانت غريبة.
+            </div>
+        `;
 
     } else if (role === 1) {
 
-        title = 'أنت صاحب المعلومة الغلط';
+        title = "أنت صاحب المعلومة الخاطئة";
 
-        text = rounds[round][1];
+        text = currentLie.text;
 
-    } else if (helper) {
+        hint = `
+            <div class="hint">
 
-        title = 'أنت المعزّز';
+                <b>💡 حجتك للإقناع</b>
+
+                <br>
+
+                ${currentLie.hint}
+
+            </div>
+        `;
+
+    } else if (helpers.includes(turn)) {
+
+        title = "أنت المعزّز";
 
         text = `
+
             عزّز لـ
-            <b>${names[order[1]]}</b>
-            بدون ما تكشف دورك.
+
+            <br>
+
+            <b>${playerName(roles[1])}</b>
 
             <br><br>
 
             معلومته هي
 
-            <br><br>
+            <br>
 
-            «${rounds[round][1]}»
+            ${currentLie.text}
+
+        `;
+
+        hint = `
+            <div class="hint">
+                حاول تقنع الجمهور بمعلومته،
+                بدون ما تكشف إنك المعزّز.
+            </div>
         `;
 
     } else {
 
-        title = 'أنت من الجمهور';
+        title = "أنت من الجمهور";
 
         text = `
-            اسمع الاثنين واسألهم،
-            وبعد النقاش اختَر مين تتوقع يقول الصح.
+            مهمتك تكتشف مين الصادق.
+            <br><br>
+            اسمع المعلومتين،
+            ناقش أصحابها،
+            وانتبه من المعزّز.
         `;
 
+        hint = `
+            <div class="hint">
+                تصويتك فردي وسري.
+                لا تخلي أحد يأثر على قرارك.
+            </div>
+        `;
     }
 
     show(
 
-        heading(names[turn]) +
+        roundHeader(playerName(turn)) +
 
         `
-        <article>
+        <div class="card">
 
             <h2>${title}</h2>
 
             <p>${text}</p>
 
-            ${
-                role < 2
-                ? '<small>احفظ المعلومة وقلها بأسلوبك وقت النقاش.</small>'
-                : ''
-            }
+            ${hint}
 
-        </article>
+        </div>
+
+        <div class="progress">
+
+            <div
+                class="progress-fill"
+                id="roleProgress"
+                style="width:100%">
+            </div>
+
+        </div>
         `
     );
 
-    button('إخفاء ومتابعة', () => advance(false));
+    const hideButton = button(
+
+        "انتظر",
+
+        () => {
+
+            reset.hidden = false;
+
+            turn++;
+
+            passPhone(false);
+        }
+    );
+
+    hideButton.disabled = true;
+
+    countdown(
+
+        CARD_TIME,
+
+        left => {
+
+            hideButton.textContent =
+                "تقدر تخفي البطاقة بعد " +
+                arabic(left) +
+                " ثوانٍ";
+
+            document.getElementById(
+                "roleProgress"
+            ).style.width =
+                left / CARD_TIME * 100 + "%";
+        },
+
+        () => {
+
+            hideButton.disabled = false;
+
+            hideButton.textContent =
+                "إخفاء البطاقة ومتابعة";
+
+            // البطاقة تبقى ظاهرة حتى يضغط اللاعب
+        }
+    );
 }
 
-// ========================================
-// مرحلة النقاش
-// ========================================
+// =======================================
+// مرحلة الإقناع والنقاش
+// =======================================
 
-function discussion() {
+function discussion(stage) {
+
+    reset.hidden = false;
+
+    const group = stage === 2;
+
+    const seconds = group
+        ? DISCUSSION_TIME
+        : SPEAKER_TIME;
+
+    const stageTitle = group
+        ? "النقاش الجماعي"
+        : stage === 0
+        ? "المتحدث الأول"
+        : "المتحدث الثاني";
+
+    const title = group
+
+        ? "الوقت لكم جميعًا"
+
+        : "الدور عليك يا " +
+            playerName(speakers[stage]);
 
     show(
 
-        heading('النقاش') +
+        roundHeader(stageTitle) +
 
         `
-        <article>
 
-            <h2>الحين نسمع منكم</h2>
+        <div class="center">
 
-            <p>
-                يبدأ
-                <b>${names[speakers[0]]}</b>
+            <h1>${title}</h1>
+
+            <div class="timer" id="clock">
+                01:00
+            </div>
+
+            <p id="instructions">
+
+                ${
+                    group
+
+                    ? "ناقشوا بعض واسألوا أصحاب المعلومات."
+
+                    : "عندك دقيقة تقنع فيها الموجودين."
+                }
+
             </p>
 
-            <p>
-                وبعده
-                <b>${names[speakers[1]]}</b>
-            </p>
+        </div>
 
-            كل واحد يقول معلومته،
-            والباقين يسألون ويناقشون.
-
-            <br><br>
-
-            إذا خلصتوا، مرّروا الجوال على الكل.
-
-        </article>
         `
     );
 
-    turn = 0;
+    const clock = document.getElementById("clock");
 
-    button('ابدأ التصويت', () => pass(true));
+    const startButton = button(
+
+        "ابدأ المؤقت",
+
+        () => {
+
+            startButton.disabled = true;
+
+            startButton.textContent =
+                "الوقت شغّال";
+
+            countdown(
+
+                seconds,
+
+                left => {
+
+                    const minutes = Math.floor(
+                        left / 60
+                    );
+
+                    const remainder = left % 60;
+
+                    clock.textContent =
+
+                        String(minutes).padStart(2, "0") +
+
+                        ":" +
+
+                        String(remainder).padStart(2, "0");
+
+                    clock.style.setProperty(
+
+                        "--progress",
+
+                        left / seconds * 100 + "%"
+                    );
+
+                    clock.classList.toggle(
+                        "warning",
+                        left <= 10
+                    );
+                },
+
+                () => {
+
+                    if (stage === 0) {
+
+                        discussion(1);
+
+                    } else if (stage === 1) {
+
+                        discussion(2);
+
+                    } else {
+
+                        startButton.remove();
+
+                        document.getElementById(
+                            "instructions"
+                        ).textContent =
+                            "انتهى النقاش، حان وقت التصويت.";
+
+                        turn = 0;
+
+                        button(
+
+                            "ابدأ التصويت",
+
+                            () => passPhone(true)
+                        );
+                    }
+                }
+            );
+        }
+    );
 }
 
-// ========================================
-// التصويت الفردي السري
-// ========================================
+// =======================================
+// التصويت السري
+// =======================================
 
 function ballot() {
 
-    show(heading(names[turn]));
+    const role = roles.indexOf(turn);
 
-    // منع أصحاب المعلومات والمعززين من التصويت
+    show(
 
-    if (order.indexOf(turn) < 2 + helpers.length) {
+        roundHeader(playerName(turn))
+    );
 
-        panel.insertAdjacentHTML(
-            'beforeend',
+    if (role < 2 || helpers.includes(turn)) {
+
+        screen.insertAdjacentHTML(
+
+            "beforeend",
+
             `
-            <article>
+            <div class="card center">
 
                 <h2>التصويت للجمهور فقط</h2>
 
-                اقفل ورقتك بدون ما تكشف دورك.
+                <p>
+                    اقفل ورقتك بدون ما تكشف دورك.
+                </p>
 
-            </article>
+            </div>
             `
         );
 
-        button('إغلاق ومتابعة', () => advance(true));
+        button(
+
+            "إغلاق ومتابعة",
+
+            () => {
+
+                turn++;
+
+                passPhone(true);
+            }
+        );
 
         return;
     }
 
-    panel.insertAdjacentHTML(
-        'beforeend',
+    screen.insertAdjacentHTML(
+
+        "beforeend",
+
         `
-        <article class="center">
+        <div class="card center">
 
             <h2>مين الصادق؟</h2>
 
-            <p>اختَر شخص واحد فقط</p>
+            <p>اختَر شخصًا واحدًا فقط</p>
 
-        </article>
+        </div>
         `
     );
 
@@ -771,198 +2029,348 @@ function ballot() {
 
             () => {
 
-                votes[order.indexOf(player)]++;
+                if (player === roles[0]) {
 
-                advance(true);
+                    votes[0]++;
+
+                } else {
+
+                    votes[1]++;
+                }
+
+                turn++;
+
+                passPhone(true);
             },
 
-            'alt'
+            "secondary"
         );
     }
 }
 
-// ========================================
-// نتائج الجولة وكشف الأدوار
-// ========================================
+// =======================================
+// كشف نتائج الجولة
+// =======================================
 
-function results() {
+function showResults() {
 
     const total = votes[0] + votes[1];
 
-    correct.push(votes[0]);
+    resultsHistory.push({
 
-    const [
-        truth,
-        lie,
-        fix,
-        source,
-        proof
-    ] = rounds[round];
+        correct: votes[0],
 
-    let title;
+        wrong: votes[1],
+
+        total: total
+    });
+
+    let title = "";
 
     if (votes[0] === votes[1]) {
 
-        title = 'تعادل!';
+        title = "تعادل!";
 
     } else if (votes[0] > votes[1]) {
 
-        title = 'الأغلبية عرفوا الصادق!';
+        title = "الجمهور كشف الحقيقة!";
 
     } else {
 
-        title = 'الخدعة مشت على الأغلبية!';
-
+        title = "مشت عليهم! 😂";
     }
 
     show(
 
-        heading('كشف الأدوار') +
+        roundHeader("كشف الأدوار") +
 
         `
-        <h2>${title}</h2>
+        <div class="center">
 
-        <article>
+            <h1>${title}</h1>
+
+        </div>
+
+        <div class="card">
 
             <b class="good">
-                ✅ صاحب المعلومة الصحيحة
+                ✓ صاحب المعلومة الصحيحة
             </b>
 
-            <h2>${names[order[0]]}</h2>
+            <h2>${playerName(roles[0])}</h2>
 
-            <p>
-                حصل على ${votes[0]} من ${total} أصوات
-            </p>
+            <div class="big-number">
+                ${arabic(votes[0])}
+            </div>
 
-            <p>${truth}</p>
+            <small>
+                من أصل ${arabic(total)} أصوات
+            </small>
+
+            <p>${currentTruth.text}</p>
 
             <a
+                href="${currentTruth.source}"
                 target="_blank"
-                rel="noopener"
-                href="${source}"
-            >
-                مصدر المعلومة
+                rel="noopener noreferrer">
+                الاطلاع على المصدر
             </a>
 
-        </article>
+        </div>
 
-        <article>
+        <div class="card">
 
             <b class="bad">
-                ❌ صاحب المعلومة الخاطئة
+                ✕ صاحب المعلومة الخاطئة
             </b>
 
-            <h2>${names[order[1]]}</h2>
+            <h2>${playerName(roles[1])}</h2>
 
-            <p>
-                حصل على ${votes[1]} من ${total} أصوات
-            </p>
+            <div class="big-number">
+                ${arabic(votes[1])}
+            </div>
 
-            <p>${lie}</p>
+            <small>
+                من أصل ${arabic(total)} أصوات
+            </small>
 
-            <b>وش الصحيح؟</b>
+            <p>${currentLie.text}</p>
 
-            <p>${fix}</p>
+            <div class="hint">
+
+                <b>وش الحقيقة؟</b>
+
+                <br>
+
+                ${currentLie.fix}
+
+            </div>
+
+            <br>
 
             <a
+                href="${currentLie.source}"
                 target="_blank"
-                rel="noopener"
-                href="${proof}"
-            >
-                مصدر التصحيح
+                rel="noopener noreferrer">
+                الاطلاع على مصدر التصحيح
             </a>
 
-        </article>
+        </div>
 
-        <article class="center">
+        <div class="card center">
 
-            <h2>المعزّز 👀</h2>
+            <h2>
+                ${helpers.length === 1
+                ? "المعزّز"
+                : "المعزّزون"}
+            </h2>
 
             <p>
-                ${helpers.map(i => names[i]).join(' و ')}
+
+                ${helpers.map(index =>
+                    playerName(index)
+                ).join(" و ")}
+
             </p>
 
-        </article>
+        </div>
+
         `
     );
 
-    if (round < rounds.length - 1) {
+    if (
 
-        button('الجولة التالية', () => {
+        currentRound + 1 < roundLimit &&
 
-            round++;
+        remaining > 0
 
-            startRound();
-        });
+    ) {
+
+        button(
+
+            "الجولة التالية",
+
+            () => {
+
+                currentRound++;
+
+                startRound();
+            }
+        );
 
     } else {
 
-        button('النتيجة النهائية', finish);
+        button(
 
+            "النتائج النهائية",
+
+            finish
+        );
     }
 }
 
-// ========================================
+// =======================================
 // النتائج النهائية
-// ========================================
+// =======================================
 
 function finish() {
 
-    const count = names.length - helpers.length - 2;
+    reset.hidden = true;
 
-    const totalCorrect = correct.reduce(
-        (sum, number) => sum + number,
+    const totalCorrect = resultsHistory.reduce(
+
+        (sum, result) => sum + result.correct,
+
         0
     );
 
-    const totalVotes = count * rounds.length;
+    const totalWrong = resultsHistory.reduce(
+
+        (sum, result) => sum + result.wrong,
+
+        0
+    );
+
+    const totalVotes = totalCorrect + totalWrong;
+
+    const percentage = totalVotes
+
+        ? Math.round(totalCorrect / totalVotes * 100)
+
+        : 0;
 
     show(`
 
         <div class="center">
 
-            <h1>خلصت اللعبة! 🎉</h1>
+            <h1>خلصت اللعبة!</h1>
 
         </div>
 
-        <article>
+        <div class="card center">
 
-            <h2>
-                الجمهور عرف الصادق في
-                ${totalCorrect}
-                من
-                ${totalVotes}
-                تصويت
-            </h2>
+            <h2>نسبة اكتشاف الحقيقة</h2>
 
-            ${correct.map((number, index) => `
+            <div class="big-number">
+
+                ${arabic(percentage)}٪
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-fill"
+                    style="width:${percentage}%">
+                </div>
+
+            </div>
+
+            <br>
+
+            <div class="row">
+
+                <b>التصويتات الصحيحة</b>
+
+                <b class="good">
+                    ${arabic(totalCorrect)}
+                </b>
+
+            </div>
+
+            <div class="row">
+
+                <b>التصويتات الخاطئة</b>
+
+                <b class="bad">
+                    ${arabic(totalWrong)}
+                </b>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>نتائج الجولات</h2>
+
+            ${resultsHistory.map((result, index) => `
 
                 <div class="row">
 
                     <span>
-                        الجولة ${index + 1}
+                        الجولة ${arabic(index + 1)}
                     </span>
 
                     <b>
-                        ${number} من ${count} صح
+                        ${arabic(result.correct)}
+                        من
+                        ${arabic(result.total)}
+                        صح
                     </b>
 
                 </div>
 
-            `).join('')}
+            `).join("")}
 
-        </article>
+        </div>
 
     `);
 
-    button('الرجوع للأسماء', editPlayers);
+    if (remaining > 0) {
+
+        button(
+
+            "العب مجددًا بنفس الأسماء",
+
+            refreshAccount
+        );
+
+    } else {
+
+        screen.insertAdjacentHTML(
+
+            "beforeend",
+
+            `
+            <div class="account center">
+
+                لعبت جميع المعلومات المتاحة.
+
+            </div>
+            `
+        );
+    }
+
+    button(
+
+        "تسجيل الخروج",
+
+        logout,
+
+        "outline"
+    );
 }
 
-// ========================================
-// تشغيل اللعبة
-// ========================================
+// =======================================
+// إنهاء اللعب
+// =======================================
 
-setup();
+reset.onclick = () => {
+
+    if (confirm("متأكد أنك تبي تنهي اللعبة؟")) {
+
+        clearInterval(timer);
+
+        refreshAccount();
+    }
+};
+
+// =======================================
+// تشغيل اللعبة
+// =======================================
+
+login();
 
 </script>
 
